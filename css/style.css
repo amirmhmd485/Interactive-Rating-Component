@@ -8,6 +8,7 @@
     --Grey500:hsl(217, 12%, 63%);
     --Grey900:hsl(213, 19%, 18%);
     --Grey950:hsl(216, 12%, 8%);
+    --orange:hsl(25, 97%, 53%);
 }
 body{
     display: flex;
@@ -17,4 +18,128 @@ body{
     height: 100vh;
     font-family: "Overpass", sans-serif;
     background-color: var(--Grey950);
+}
+.container{
+    background-color: var(--Grey900);
+    box-shadow: 0.5px 0.5px 8px 0px var(--Grey500);
+    padding: 20px;
+    border-radius: 4px;
+    width: 400px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    .header{
+        background-color: green;
+        width: 40px; 
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--Grey950);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .content{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        h2{
+            color: var(--white-color);
+            font-size: 30px;
+            font-weight: bold;
+        }
+        p{
+            line-height: 1.6;
+            color: var(--Grey500);
+            font-size: 15px;
+        }
+        ul.numbers{
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            li{
+                width: 40px;
+                height: 40px;
+                background-color: var(--Grey950);
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: var(--white-color);
+                font-size: 20px;
+                cursor: pointer;
+                transition: 0.5s;
+                user-select: none;
+                &:hover{
+                    background-color: var(--white-color);
+                    color: var(--Grey950);
+                }
+            }
+            li.active{
+                background-color: var(--orange);
+            }
+        }
+        button{
+            width: 100%;
+            padding: 5px 15px;
+            background-color: var(--white-color);
+            color: var(--Grey950);
+            font-size: 20px;
+            border: 2px solid var(--white-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.5s;
+            &:focus{
+                outline: none;
+            }
+            &:hover{
+                background-color: var(--Grey950);
+                color: var(--white-color);
+                border: 2px solid var(--Grey950);
+            }
+            &:active{
+                transform: scale(0.9);
+            }
+        }
+    }
+}
+.container.send{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    .image{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        img{
+            width: 100px;
+            height: 80px;
+        }
+        span.feedback{
+            padding: 5px;
+            background-color: var(--Grey950);
+            color: var(--orange);
+            font-size: 15px;
+            border-radius: 10px;
+            width: fit-content;
+        }
+    }
+    .text{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        h2{
+            font-weight: bold;
+            color: var(--white-color);
+            text-align: center;
+        }
+        p{
+            line-height: 1.6;
+            color: var(--Grey500);
+            text-align: center;
+        }
+    }
 }
